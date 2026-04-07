@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Genset Panel V7</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              750: '#293548',
+              800: '#1e293b',
+              850: '#151f32',
+              900: '#0f172a',
+              950: '#050b14',
+            },
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            },
+            blue: {
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+            },
+            gray: {
+              50: '#f9fafb',
+              100: '#f3f4f6',
+              200: '#e5e7eb',
+              300: '#d1d5db',
+              400: '#9ca3af',
+              500: '#6b7280',
+              600: '#4b5563',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #050b14;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-image: radial-gradient(circle at 50% 0%, #0f172a 0%, #050b14 70%);
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    
+    .gen-visual-stack {
+      --genset-stroke: #10b981;
+      --genset-stroke-w: 2.5px;
+      --genset-stroke-detail-w: 1px;
+      --genset-glow-1: 0 0 15px rgba(16, 185, 129, 0.8);
+      --genset-glow-2: 0 0 30px rgba(16, 185, 129, 0.6);
+      --genset-glow-3: 0 0 60px rgba(16, 185, 129, 0.4);
+    }
+
+    .gen-circle {
+      width: 110px;
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--genset-stroke, #10b981);
+    }
+
+    .gen-circle svg {
+      display: block;
+      width: 110px;
+      height: 155px;
+      flex-shrink: 0;
+      filter: drop-shadow(var(--genset-glow-1)) drop-shadow(var(--genset-glow-2)) drop-shadow(var(--genset-glow-3));
+    }
+
+    .gen-circle .gen-mix-fill {
+      fill: url(#gen-mix-radial);
+    }
+
+    .gen-circle .gen-mix-tank-stroke {
+      fill: none;
+      stroke: var(--genset-stroke, #10b981);
+      stroke-width: var(--genset-stroke-w, 2.5px);
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .gen-circle .gen-mix-detail {
+      fill: none;
+      stroke: var(--genset-stroke, #10b981);
+      stroke-width: var(--genset-stroke-detail-w, 1px);
+      stroke-linecap: butt;
+      stroke-linejoin: miter;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-6 lg:p-8 flex justify-center items-center w-full">
+  <div class="bg-[#0f172a] border border-slate-800 rounded-lg px-4 py-4 flex flex-col items-center w-fit max-w-full box-border">
+        <div class="gen-visual-stack flex flex-col items-center my-3">
+          <div class="gen-circle">
+            <svg viewBox="0 0 110 155" width="110" height="155" aria-hidden="true">
+              <defs>
+                <radialGradient id="gen-mix-radial" cx="50%" cy="52%" r="58%">
+                  <stop offset="0%" stop-color="rgba(16, 185, 129, 0.15)" />
+                  <stop offset="70%" stop-color="transparent" />
+                </radialGradient>
+              </defs>
+              <path class="gen-mix-fill" d="M21,64 A34,34 0 0 1 89,64 L89,115 A34,34 0 0 1 21,115 L21,64 Z" />
+              <path class="gen-mix-tank-stroke" d="M21,64 A34,34 0 0 1 89,64 L89,115 A34,34 0 0 1 21,115 L21,64 Z" />
+              <!-- Horizontal Motor -->
+              <rect class="gen-mix-detail" x="39" y="3" width="32" height="10" rx="2" />
+              <line class="gen-mix-detail" x1="45" y1="3" x2="45" y2="13" />
+              <line class="gen-mix-detail" x1="65" y1="3" x2="65" y2="13" />
+              <!-- Gearbox -->
+              <rect class="gen-mix-detail" x="46" y="13" width="18" height="9" />
+              <!-- Coupling -->
+              <path class="gen-mix-detail" d="M48,22 L62,22 L58,25 L52,25 Z" />
+              <line class="gen-mix-detail" x1="55" y1="25" x2="55" y2="108" />
+              <path class="gen-mix-detail" d="M39,108 L55,101 L39,114 Z M71,108 L55,101 L71,114 Z" />
+            </svg>
+          </div>
+        </div>
+
+  </div>
+</body>
+</html>

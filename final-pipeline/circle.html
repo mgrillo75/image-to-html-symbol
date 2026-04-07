@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern circle</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #050b14;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-image: radial-gradient(circle at 50% 0%, #0f172a 0%, #050b14 70%);
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1rem;
+    }
+
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .gen-visual-stack {
+      --genset-stroke: #10b981;
+      --genset-stroke-w: 2px;
+      --genset-glow-blur: 25px;
+      --genset-glow-color: rgba(16, 185, 129, 0.65);
+      --genset-glow: 0 0 var(--genset-glow-blur) var(--genset-glow-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0.75rem 0;
+    }
+
+    .gen-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+      border: var(--genset-stroke-w, 2px) solid var(--genset-stroke, #10b981);
+      box-shadow: var(--genset-glow, 0 0 25px rgba(16, 185, 129, 0.2));
+      color: var(--genset-stroke, #10b981);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="gen-visual-stack">
+      <div class="gen-circle"></div>
+    </div>
+  </div>
+</body>
+</html>

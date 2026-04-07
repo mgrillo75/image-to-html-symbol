@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image to HTML Symbol"
+  short_description: "Convert reference images into geometry-faithful symbol HTML"
+  default_prompt: "Use $image-to-html-symbol to turn a reference image into a self-contained HTML electrical symbol while preserving the source geometry and matching the target exemplar's style."
